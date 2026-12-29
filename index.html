@@ -161,16 +161,17 @@ function draw(y,now){const P=y/H;let i=10;while(i&&P<S[i].a)i--;const q=P-S[i].a
  const nv=P<.9;if(nv!==draw.nv){draw.nv=nv;$('#snd').classList.toggle('min',!nv);$('nav').style.cssText=`transition:opacity .4s,visibility .4s;opacity:${+nv};visibility:${nv?'visible':'hidden'}`}
  const w=i==10?q:-1;if(w!==draw.w){draw.w=w;document.querySelectorAll('#logo2 .w').forEach((e,k)=>e.style.strokeDashoffset=1-ss(1.05+k*.07,1.35+k*.07,w));$('#lo2').style.opacity=ss(1.3,1.6,w)}}
 let AC,BUF={},GN={},want=true,rib=null,rbn=0,clo=0,tick=0,ply=0;
-const SEG={ribbon:[.1,.9],rib0:[1.15,.09],rib1:[1.39,.09],rib2:[1.63,.09],rib3:[1.87,.09],cloth:[2.11,2.4]},LP=16*4*60/72;
+const SEG={ribbon:[.1,.9],rib0:[1.15,.09],rib1:[1.39,.09],rib2:[1.63,.09],rib3:[1.87,.09],cloth:[2.11,2.4]};let MU;
 const icon=()=>$('#snd').setAttribute('aria-pressed',!!(AC&&want&&AC.state=='running'));
 function amb(n,len,vol){const g=GN[n]=AC.createGain(),b=AC.createBufferSource();b.buffer=BUF[n];b.loop=true;b.loopStart=.5;b.loopEnd=.5+len;g.gain.value=0;b.connect(g).connect(GN.all);b.start(0,.5);if(vol)g.gain.setTargetAtTime(vol,AC.currentTime,1.4)}
 async function audio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}AC=new(window.AudioContext||webkitAudioContext)();AC.onstatechange=icon;GN.all=AC.createGain();GN.all.connect(AC.destination);
+ MU=new Audio('music.mp3');MU.loop=true;MU.preload='auto';GN.music=AC.createGain();GN.music.gain.value=0;AC.createMediaElementSource(MU).connect(GN.music).connect(GN.all);GN.music.gain.setTargetAtTime(.5,AC.currentTime,1.2);
  const get=async n=>{const a=await(await fetch(n+'.mp3')).arrayBuffer();BUF[n]=await new Promise((y,x)=>AC.decodeAudioData(a,y,x))};
- get('fx').catch(()=>{});get('music').then(()=>amb('music',LP,.42)).catch(()=>{});for(const n of['wind','fire'])get(n).then(()=>amb(n,4,0)).catch(()=>{})}
-function play(on){want=on;if(on){if(!AC)audio();AC.resume().then(icon,()=>{});GN.all.gain.setTargetAtTime(1,AC.currentTime,.15)}else if(AC){GN.all.gain.setTargetAtTime(0,AC.currentTime,.12);setTimeout(()=>{if(!want)AC.suspend()},500)}icon()}
+ get('fx').catch(()=>{});for(const n of['wind','fire'])get(n).then(()=>amb(n,4,0)).catch(()=>{})}
+function play(on){want=on;if(on){if(!AC)audio();AC.resume().then(icon,()=>{});MU.play().catch(()=>{});GN.all.gain.setTargetAtTime(1,AC.currentTime,.15)}else if(AC){GN.all.gain.setTargetAtTime(0,AC.currentTime,.12);setTimeout(()=>{if(!want){MU.pause();AC.suspend()}},500)}icon()}
 $('#snd').onclick=e=>{e.stopPropagation();play(!(AC&&want&&AC.state=='running'))};
 for(const n of['touchend','click','keydown'])addEventListener(n,e=>{if(want&&!(AC&&AC.state=='running')&&!e.target.closest?.('#snd'))play(true)},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(AC&&want)document.hidden?AC.suspend():AC.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(AC&&want)document.hidden?(MU.pause(),AC.suspend()):(AC.resume().catch(()=>{}),MU.play().catch(()=>{}))});
 function hit(n,vol,rate=1){if(!AC||!want||AC.state!='running'||!BUF.fx)return;const b=AC.createBufferSource(),g=AC.createGain();b.buffer=BUF.fx;b.playbackRate.value=rate;g.gain.value=vol;b.connect(g).connect(GN.all);b.start(0,SEG[n][0],SEG[n][1]);}
 const lev=(n,v)=>{const g=GN[n];if(g&&Math.abs((g.v||0)-v)>.004){g.v=v;g.gain.setTargetAtTime(v,AC.currentTime,.35)}};
 function sounds(i,q,op,now){const k=Math.round((op-.15)/.85*20),d=rib==null?0:Math.abs(k-rib);if(!i&&d&&d<9&&now-tick>34){tick=now;hit('rib'+(ply++%4),.20+.10*Math.random(),.94+.12*Math.random())}rib=k;
