@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Flow Arabia 2027</title>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>Flow Arabia 2027</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="رسالة خاصّة لكم">
 <meta name="robots" content="noindex">
@@ -43,13 +43,17 @@ nav button[aria-pressed=true]{text-decoration:underline;text-decoration-thicknes
 @media(max-height:480px){#s0 .hint{display:none}h2,.en h2{font-size:27px}p,.en p{font-size:17px}#s10 h2,#s10 .en h2{font-size:38px}#s10 p{font-size:17px}#logo2{margin-bottom:8px;width:150px}#again{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){#logo2{display:block;margin:0 auto 26px;width:min(66vw,40vh,420px);overflow:visible;fill:none;stroke:var(--ink);stroke-width:7.5;stroke-linejoin:round}
 #logo .w{animation:none;stroke-dashoffset:0}}
+.ar h2{line-height:1.6}.ar h2+p{margin-top:8px}
+#s10 .ar h2{line-height:1.85;margin-top:-6px}#s10 .ar h2+p{margin-top:2px}
+@media(min-aspect-ratio:1/1){#s10 .ar h2{font-size:clamp(36px,8.6vh,76px)}}
+@media(max-height:480px){.ar h2,#s10 .ar h2{font-size:26px;line-height:1.6}#s10 .ar h2{font-size:32px;line-height:1.9;margin-top:2px}.ar h2+p{margin-top:2px}}
 </style></head><body>
 <div id="track"></div><canvas id="gl" aria-hidden="true"></canvas><canvas id="ln" aria-hidden="true"></canvas>
 <nav aria-label="Language"><button id="l-ar" data-l="ar" type="button" lang="ar">عربي</button><button id="l-en" data-l="en" type="button" lang="en">English</button></nav>
 <button id="snd" type="button" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="on" d="M15.5 9.2q2 2.8 0 5.6M18.2 7q3.600 5 0 10"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="ar">موسيقى</span><span class="en">Music</span></button>
 <main>
 <section id="s0"><svg id="logo" viewBox="120 110 752 190" role="img" aria-label="Flow Arabia"><g id="lw"></g><g id="lo" stroke="none"></g></svg>
-<div class="ar"><p>فنّ الانسياب</p><p class="hint">مرّر ببطء</p></div><div class="en"><p>The art of flowing</p><p class="hint">Scroll slowly</p></div></section>
+<div class="ar"><p>فنّ الانسياب</p><p class="hint">مرّروا لرؤية الرسالة</p></div><div class="en"><p>The art of flowing</p><p class="hint">Scroll to see the message</p></div></section>
 <section id="s1"><div class="ar"><h2>بدأت الحكاية بنار.</h2><p>امرأةٌ ترقص بمراوحَ من لهب، وعينان لم تنسيا.</p></div><div class="en"><h2>It began with fire.</h2><p>A woman dancing with fans of flame, and eyes that never forgot.</p></div></section>
 <section id="s2"><div class="ar"><h2>وقبلها بأكثر من مئة عام، كانت امرأةٌ أخرى تطير.</h2></div><div class="en"><h2>And more than a hundred years earlier, another woman was already flying.</h2></div><small lang="en">Toulouse-Lautrec, Miss Loïe Fuller, 1893. Cleveland Museum of Art</small></section>
 <section id="s3"><div class="ar"><h2>في الإمارات، وجدت بيتها.</h2><p>أرضٌ تتّسع للأجنحة.</p></div><div class="en"><h2>In the Emirates, it found a home.</h2><p>A land with room for wings.</p></div></section>
@@ -119,10 +123,10 @@ function route(){SP=spine();tops();if(!LN)return;R=[];let e=[SP[SP.length-1][0],
 function around(i,sd,e){const o=i*H,t=o+TT[i],h=T[i].offsetHeight;if(wide){const x=W*.575,y=o+V*.93;return[[mix(e[0],x,.35),o+B.y+B.h+V*.015],...curl(mix(e[0],x,.75),y,V*.035,1),[x+W*.05,o+V*.985]]}
  const mx=sd<0?11:W-11,y=Math.min(t+h+(o+H-t-h)*.45,o+H-26),r=cl((o+H-t-h)*.16,7,20);return[[mix(e[0],mx,.55),Math.min(e[1]+14,t-9)],[mx+(sd<0?6:-6),t+4],[mx,t+h*.5],[mx+(sd<0?5:-5),t+h*.92],...curl(W*.5,y,r,-sd),[W*.5-sd*W*.24,Math.min(y+r,o+H-6)]]}
 const curl=(x,y,r,d)=>Array.from({length:11},(_,k)=>{const a=(k-5)/5*Math.PI*.9;return[x+d*r*(.95*a-1.5*Math.sin(a)),y-r*(1+Math.cos(a))+r]});
-let L='ar';
-function lang(l,keep){L=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.l==l);if(B)size();if(keep)try{localStorage.setItem('fa-lang',l)}catch{}}
+let L='en';
+function lang(l,keep){L=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.l==l);if(B)size();if(keep)try{localStorage.setItem('fa-lang2',l)}catch{}}
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>lang(b.dataset.l,1);
-{let l=/^#(ar|en)$/.exec(location.hash)?.[1];if(!l)try{l=localStorage.getItem('fa-lang')}catch{}lang(l=='en'?'en':'ar')}
+{let l=/^#(ar|en)$/.exec(location.hash)?.[1];if(!l)try{l=localStorage.getItem('fa-lang2')}catch{}lang(l=='ar'?'ar':'en')}
 const VS='attribute vec2 a;uniform vec2 res;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5)*res;gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;varying vec2 p;uniform sampler2D P,Q,M,Wt;uniform float t0,sway,fire;uniform vec2 fc;uniform vec4 bx;uniform float pen,wash,dk;
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
